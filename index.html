@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cut the Rope — Candy Rescue</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side-panel">
+      <div class="card-box brand-card">
+        <span class="badge">PHYSICS PUZZLE</span>
+        <h1>Cut the <span>Rope</span></h1>
+        <p class="subtitle">Slice ropes, ride bubbles, trigger air gusts, and feed peppermint candy to Munchy!</p>
+      </div>
+
+      <div class="card-box stats-grid">
+        <div>
+          <span class="label">LEVEL</span>
+          <strong id="hudLevel">1 / 8</strong>
+        </div>
+        <div>
+          <span class="label">STARS</span>
+          <strong id="hudTotalStars">0 / 24</strong>
+        </div>
+        <div>
+          <span class="label">SCORE</span>
+          <strong id="hudScore">0</strong>
+        </div>
+      </div>
+
+      <div class="card-box hint-card">
+        <span class="label" id="levelName">1. First Bite</span>
+        <p id="levelHint">Swipe across the rope to drop the candy into Munchy!</p>
+        <div class="live-stars" id="liveStars" aria-label="Level stars">
+          <span class="star-dot">★</span>
+          <span class="star-dot">★</span>
+          <span class="star-dot">★</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-amber" id="retryBtn">Retry (R)</button>
+        <button type="button" class="btn btn-cream" id="levelsBtn">Levels</button>
+        <button type="button" class="btn btn-icon" id="soundBtn" title="Toggle sound">🔊</button>
+      </div>
+    </aside>
+
+    <main class="box-wrap">
+      <div class="box-frame">
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="overlay" id="winOverlay" hidden>
+          <div class="modal">
+            <span class="badge badge-green">YUM!</span>
+            <h2 id="winTitle">Level Cleared!</h2>
+            <div class="modal-stars" id="winStars">★★★</div>
+            <p class="modal-score">Stage Score: <strong id="winScore">0</strong></p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-cream" id="replayStageBtn">Replay</button>
+              <button type="button" class="btn btn-green" id="nextLevelBtn">Next Level</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="loseOverlay" hidden>
+          <div class="modal">
+            <span class="badge badge-red">OOPS!</span>
+            <h2>Candy Lost</h2>
+            <p class="modal-score">Give that snip another shot!</p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-amber" id="tryAgainBtn">Try Again</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="levelsOverlay" hidden>
+          <div class="modal modal-wide">
+            <div class="modal-top">
+              <h2>Select Stage</h2>
+              <button type="button" class="btn-close" id="closeLevelsBtn">✕</button>
+            </div>
+            <div class="levels-grid" id="levelsGrid"></div>
+          </div>
+        </div>
+      </div>
+      <p class="tip">Drag / swipe across ropes to cut · Tap bubbles to pop · Tap air cushions to blow</p>
+    </main>
+  </div>
+
+  <!-- Integrates PlatformGameSDK directly in js/app.js -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
